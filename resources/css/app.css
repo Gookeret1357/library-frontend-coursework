@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+/* Roboto — родной шрифт Material Design (самостоятельный хостинг через Vite) */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+
+/* Material Icons (иконочный шрифт, класс .material-icons) */
+@import 'material-icons/iconfont/material-icons.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Material Design 3 — цветовые токены
+|--------------------------------------------------------------------------
+| Каждый токен @theme превращается в утилиту Tailwind: bg-primary,
+| text-on-surface, border-outline-variant и т.д.
+*/
+@theme {
+    --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Primary */
+    --color-primary: #4355b9;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #dde1ff;
+    --color-on-primary-container: #00164e;
+
+    /* Secondary */
+    --color-secondary: #5a5d72;
+    --color-secondary-container: #dfe1f9;
+    --color-on-secondary-container: #171b2c;
+
+    /* Tertiary */
+    --color-tertiary: #006a6a;
+    --color-tertiary-container: #6ff7f6;
+    --color-on-tertiary-container: #002020;
+
+    /* Surfaces */
+    --color-surface: #fefbff;
+    --color-surface-container-low: #f8f6fb;
+    --color-surface-container: #f1eff4;
+    --color-surface-container-high: #ece9f1;
+    --color-on-surface: #1b1b1f;
+    --color-on-surface-variant: #45464f;
+
+    /* Outline */
+    --color-outline: #767680;
+    --color-outline-variant: #c7c5d0;
+
+    /* Semantic */
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #410002;
+
+    --color-success: #2e6b2f;
+    --color-success-container: #b1f2a0;
+    --color-on-success-container: #002204;
+
+    --color-warning: #7d5700;
+    --color-warning-container: #ffddb3;
+    --color-on-warning-container: #271900;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Обычные CSS-переменные: тени (elevation) и state-layer цвета
+|--------------------------------------------------------------------------
+*/
+:root {
+    --md-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    --md-elevation-2: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    --md-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Базовый слой
+|--------------------------------------------------------------------------
+*/
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+        font-family: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    /* Material Icons: выравнивание по тексту, без выделения */
+    .material-icons {
+        vertical-align: middle;
+        user-select: none;
+        line-height: 1;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Компонентный слой Material: тени, state-layer, ripple
+|--------------------------------------------------------------------------
+*/
+@layer components {
+    .md-elevation-1 {
+        box-shadow: var(--md-elevation-1);
+    }
+    .md-elevation-2 {
+        box-shadow: var(--md-elevation-2);
+    }
+    .md-elevation-3 {
+        box-shadow: var(--md-elevation-3);
+    }
+
+    /* Карточка, которая «приподнимается» при наведении */
+    .md-interactive {
+        box-shadow: var(--md-elevation-1);
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .md-interactive:hover {
+        box-shadow: var(--md-elevation-3);
+        transform: translateY(-2px);
+    }
+
+    /* «State layer» — затемнение/подсветка при наведении (паттерн MD3) */
+    .md-state {
+        position: relative;
+        isolation: isolate;
+    }
+    .md-state::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: currentColor;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+        pointer-events: none;
+        z-index: -1;
+    }
+    .md-state:hover::before {
+        opacity: 0.08;
+    }
+
+    /* Ripple-эффект (волна при клике), элементы создаёт ripple.js */
+    .md-ripple {
+        position: relative;
+        overflow: hidden;
+    }
+    .md-ripple .ripple {
+        position: absolute;
+        border-radius: 9999px;
+        transform: scale(0);
+        background-color: currentColor;
+        opacity: 0.25;
+        pointer-events: none;
+        animation: md-ripple 0.6s linear;
+    }
+
+    /* Скелетон-загрузка с мерцанием */
+    .skeleton {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--color-surface-container-high);
+    }
+    .skeleton::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        animation: shimmer 1.4s infinite;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Анимации
+|--------------------------------------------------------------------------
+*/
+@keyframes md-ripple {
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in-up 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .skeleton::after,
+    .md-ripple .ripple {
+        animation: none;
+    }
+    .md-state::before {
+        transition: none;
+    }
+}
